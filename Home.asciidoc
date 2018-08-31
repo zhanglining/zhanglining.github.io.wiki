@@ -1,0 +1,36 @@
+Welcome to the zhanglining.github.io wiki!
+录制html和url区别
+一 HTML-mode录制的优点
+1.	资源从内存中取出且在回放时下载。
+2.	由于只有较少的硬编码脚本，有较少的动态数据值需要关联。
+3.	可以插入图片检查之类的语句以检查结果是否正确。
+4.	HTML模式回放时需要积极的解析返回的信息，因此它可能会比其他录制模式更加占用资源。
+二 URL-mode
+概念：url-mode选择指导vugen录制来自server的所有请求和资源。它自动录制每个http资源为url的步骤。这种录制模式甚至抓取非heml应用程序。
+推荐使用这种录制方式有以下情况：
+1 录制非browser的应用程序。
+2. 取得在下载或不下载那些资源上更好的控制。
+3. 当使用lr6.0时，录制使用applet和javascript浏览器应用程序。
+三 如何决定选择何种录制方式？
+1、如果应用是WEB应用，首选是HTML-based方式；
+2、如果应用是使用HTTP协议的非WEB应用，首选是URL-based方式；
+3、如果WEB应用中使用了java applet程序，且applet程序与服务器之间存在通讯，选用URL-based方式；
+4、如果WEB应用中使用的javascript、vbscript脚本与服务器之间存在通讯（调用了服务端组件），选用URL-based方式。
+四 设置详细说明
+[一]设置说明
+ 
+Script type选项
+1、A script describing user actions
+基于解释用户行为的脚本，自身包含了对象检查过程，无须校验。缺点是当页面中存在多个同名链接时难以区分。
+2、A script containing explicit URLs only
+基于URL请求的脚本录制，不考虑任何用户操作，只考虑客户端发送的请求。
+Web_url的好处是没有任何请求的前后依赖关系
+在HTML Mode下，无论脚本中是否存在EXTRARES，都会自动下载。EXTRARES段是一种扩展验证机制，验证这些对象是否存在，如果请求的地址和主请求相同不会产生新的流量。录制得到的是主请求请求到的内容。
+Non HTML-generated elements 选项
+对非标准的HTML元素的处理方式：
+1、Record within the current script step 
+对于javascript等内容直接作为web_url下的附属信息记录，默认 
+2、Recordin separate steps and use concurrent groups 
+对于相关的内容新建一个web_url来处理
+3、Do not record 
+不录制额外的内容
